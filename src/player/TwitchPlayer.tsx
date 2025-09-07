@@ -1,5 +1,6 @@
 import React, {
   forwardRef,
+  useCallback,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -34,6 +35,11 @@ const TwitchPlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
 
     const getEvent = useEventHook('twitch', player);
 
+    const calcLoaded = useCallback((pl: any) => {
+      return (
+        pl?.getPlayer?.().getPlayerState?.().stats?.videoStats?.bufferSize || -1
+      );
+    }, []);
     // Load Twitch embed script
     useEffect(() => {
       if ((window as any).Twitch && (window as any).Twitch.Embed) return;
@@ -56,6 +62,7 @@ const TwitchPlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
           const up = getEvent('onProgress', {
             currentTime: player.getPlayer?.()?.getCurrentTime?.() ?? 0,
             duration: player.getPlayer?.()?.getDuration?.() ?? 0,
+            loaded: calcLoaded(player),
           });
           onEvent?.(up);
         }, 1000);
@@ -64,7 +71,7 @@ const TwitchPlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
         };
       }
       return () => {};
-    }, [player, playling, getEvent, onEvent]);
+    }, [player, playling]);
 
     useEffect(() => {
       if (init && !player) {
@@ -103,6 +110,7 @@ const TwitchPlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
             getEvent('onDurationChange', {
               currentTime: pl.getPlayer?.()?.getCurrentTime?.() ?? 0,
               duration: pl.getPlayer?.()?.getDuration?.() ?? 0,
+              loaded: calcLoaded(pl),
             }),
           );
           onEvent?.(getEvent('onStart'));
@@ -112,6 +120,7 @@ const TwitchPlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
             getEvent('onProgress', {
               currentTime: e.position,
               duration: pl.getPlayer?.()?.getDuration?.() ?? 0,
+              loaded: calcLoaded(pl),
             }),
           );
         });
