@@ -62,6 +62,7 @@
   },
   "scripts": {
     "buildprep": "npm run build--components",
+    "pack": "npm run buildprep && npm pack",
     "build--components": "tsc",
     "serve": "cross-env BUILD=development webpack && cross-env BUILD=development webpack serve",
     "lint": "echo 'no lint'",

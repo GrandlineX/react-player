@@ -1,8 +1,9 @@
 import { lazy } from 'react';
-import { PlayerCompList, PlayerType } from '../lib';
+import { PlayerCompList } from '../lib';
 
 const basePlayer: PlayerCompList[] = [
   {
+    playerName: 'twitch',
     canCast: false,
     canPlay: ({ src }) => {
       if (typeof src !== 'string') return false;
@@ -11,6 +12,7 @@ const basePlayer: PlayerCompList[] = [
     component: lazy(() => import('./TwitchPlayer')),
   },
   {
+    playerName: 'youtube',
     canCast: false,
     canPlay: ({ src }) => {
       if (typeof src !== 'string') return false;
@@ -19,14 +21,16 @@ const basePlayer: PlayerCompList[] = [
     component: lazy(() => import('./YouTubePlayer')),
   },
   {
-    canCast: true,
-    canPlay: ({ player }) => player === PlayerType.FILE_AUDIO,
-    component: lazy(() => import('./FileAudioPlayer')),
-  },
-  {
+    playerName: 'video',
     canCast: true,
     canPlay: () => true,
     component: lazy(() => import('./FilePlayer')),
+  },
+  {
+    playerName: 'audio',
+    canCast: true,
+    canPlay: () => true,
+    component: lazy(() => import('./FileAudioPlayer')),
   },
 ];
 

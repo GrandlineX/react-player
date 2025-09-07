@@ -53,12 +53,12 @@ export type MediaPlayerProps<B = any> = {
   // optional functions
   onEvent?: (event: MediaPlayerEvent<any, B>) => void;
   bottomRow?: ReactNode;
-  player?: PlayerType;
   custom?: Record<string, any>;
 };
 
 export type MediaPlayerWrapperProps<X, B = any> = MediaPlayerProps<X> & {
   customPlayer?: PlayerCompList[];
+  forcePlayer?: string;
   volume?: number;
   playing?: boolean;
   onEnded?: (event: MediaPlayerEvent<null, B>) => void;
@@ -75,16 +75,6 @@ export type PlayerProps<X> = {
 };
 export type FilePlayerProps = PlayerProps<HTMLVideoElement>;
 
-export enum PlayerType {
-  FILE,
-  FILE_AUDIO,
-}
-export function playerSelector(props: MediaPlayerProps<any>): PlayerType {
-  if (props.player) {
-    return props.player;
-  }
-  return PlayerType.FILE;
-}
 export type MediaPlayerPlaybackRates =
   | 1.0
   | 1.25
@@ -142,8 +132,9 @@ export type MediaPlayerRefType = ComponentRef<
 >;
 
 export type PlayerCompList = {
+  playerName: string;
   canCast?: boolean;
-  canPlay: (props: MediaPlayerProps<any>) => boolean;
+  canPlay: (props: MediaPlayerWrapperProps<any>) => boolean;
   component: ForwardRefExoticComponent<
     PlayerProps<any> & RefAttributes<MediaPlayerFunction>
   >;

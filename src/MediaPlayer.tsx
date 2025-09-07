@@ -31,6 +31,7 @@ const MediaPlayer = forwardRef<
     onEnded,
     autoplay,
     muted,
+    forcePlayer,
   } = props;
   const refX = useRef<MediaPlayerRefType>(null);
   useImperativeHandle(ref, () => ({
@@ -95,17 +96,20 @@ const MediaPlayer = forwardRef<
   }, [playing, volume]);
 
   const SelectedPlayer = useMemo(() => {
-    if (customPlayer) {
-      const cP = customPlayer.find((p) => p.canPlay(props))?.component;
-      if (cP) {
-        return cP;
-      }
+    const all = [...(customPlayer ?? []), ...basePlayer];
+    if (forcePlayer) {
+      return all.find((p) => p.playerName === forcePlayer && p.canPlay(props))
+        ?.component;
     }
-    return basePlayer.find((p) => p.canPlay(props))?.component;
-  }, [customPlayer, props]);
+    return all.find((p) => p.canPlay(props))?.component;
+  }, [customPlayer, forcePlayer, props]);
 
   if (!SelectedPlayer) {
-    return null;
+    return (
+      <div>
+        No Player Found for <pre>{JSON.stringify(props.src)}</pre>
+      </div>
+    );
   }
 
   return (

@@ -28,16 +28,8 @@ const TwitchPlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
     const [init, setInit] = useState<boolean>(false);
     const [player, setPlayer] = useState<any>(null);
     const { playerProps } = props;
-    const {
-      className,
-      src,
-      width,
-      height,
-      controls,
-      autoplay,
-      onEvent,
-      bottomRow,
-    } = playerProps;
+    const { className, src, width, height, controls, onEvent, bottomRow } =
+      playerProps;
     const twitchInfo = getTwitchInfo(typeof src === 'string' ? src : '');
 
     const getEvent = useEventHook('twitch', player);
@@ -190,7 +182,13 @@ const TwitchPlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
 
     return (
       <>
-        <div className={`glx-media-player ${className ?? ''}`}>
+        <div
+          className={`glx-media-player ${className ?? ''}`}
+          style={{
+            width: width || '100%',
+            height: height || '100%',
+          }}
+        >
           {twitchInfo ? (
             <div
               ref={embedRef}
