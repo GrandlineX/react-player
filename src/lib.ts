@@ -33,6 +33,7 @@ export type MediaPlayerEvent<A = any, B = any> = {
 export type MediaTimeUpdate = {
   currentTime: number;
   duration: number;
+  loaded?: number;
 };
 
 export type MediaPlayerProps<B = any> = {

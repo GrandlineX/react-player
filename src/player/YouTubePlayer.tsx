@@ -1,5 +1,6 @@
 import React, {
   forwardRef,
+  useCallback,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -45,6 +46,10 @@ const YouTubePlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
       tag.src = 'https://www.youtube.com/iframe_api';
       document.body.appendChild(tag);
     }, []);
+    const calcLoaded = useCallback((playerInfo: any) => {
+      const buffered = playerInfo.videoLoadedFraction * playerInfo.duration;
+      return buffered - playerInfo.currentTime;
+    }, []);
     // Create player when API is ready
     useEffect(() => {
       function onYouTubeIframeAPIReady() {
@@ -60,6 +65,7 @@ const YouTubePlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
                   getEvent('onDurationChange', {
                     currentTime: e.target.playerInfo.currentTime,
                     duration: e.target.playerInfo.duration,
+                    loaded: calcLoaded(e.target.playerInfo),
                   }),
                 );
               }
@@ -75,6 +81,7 @@ const YouTubePlayer = forwardRef<MediaPlayerFunction, PlayerProps<any>>(
                   getEvent('onProgress', {
                     currentTime: e.target.playerInfo.currentTime,
                     duration: e.target.playerInfo.duration,
+                    loaded: calcLoaded(e.target.playerInfo),
                   }),
                 );
               }

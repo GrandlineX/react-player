@@ -1,4 +1,9 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react';
+import React, {
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+} from 'react';
 import {
   FilePlayerProps,
   MediaPlayerFunction,
@@ -74,6 +79,12 @@ const FilePlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
 
     const getEvent = useEventHook('video', refX.current);
 
+    const calcLoaded = useCallback((el: HTMLVideoElement) => {
+      const buffered =
+        el.buffered.length > 0 ? el.buffered.end(el.buffered.length - 1) : 0;
+      return buffered - el.currentTime;
+    }, []);
+
     return (
       <>
         <video
@@ -93,6 +104,7 @@ const FilePlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
             const ev = getEvent('onProgress', {
               currentTime: target.currentTime,
               duration: target.duration,
+              loaded: calcLoaded(target),
             });
             onEvent?.(ev);
           }}
@@ -101,6 +113,7 @@ const FilePlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
             const ev = getEvent('onProgress', {
               currentTime: target.currentTime,
               duration: target.duration,
+              loaded: calcLoaded(target),
             });
             onEvent?.(ev);
           }}
@@ -109,6 +122,7 @@ const FilePlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
             const ev = getEvent('onDurationChange', {
               currentTime: target.currentTime,
               duration: target.duration,
+              loaded: calcLoaded(target),
             });
             onEvent?.(ev);
           }}

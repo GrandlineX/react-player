@@ -29,6 +29,9 @@ const App = () => {
         width="100%"
         height="100%"
         volume={volume}
+        onDurationChange={({ data }) => {
+          setProgress(data);
+        }}
         onProgress={({ data }) => {
           setProgress(data);
         }}
@@ -41,6 +44,9 @@ const App = () => {
         onPause={() => setPlaying(false)}
         controls={controls}
         autoplay={autoPlay}
+        onEvent={(event) => {
+          console.log(event);
+        }}
       />
       <div className="info">
         <select value={pos}>
@@ -83,7 +89,8 @@ const App = () => {
             gap: '12px',
           }}
         >
-          Progress: {progress?.currentTime} / {progress?.duration}
+          Progress: {progress?.currentTime || '0'} / {progress?.duration || '0'}{' '}
+          ({progress?.loaded || '??'})
         </div>
 
         <div

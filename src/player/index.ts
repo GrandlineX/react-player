@@ -4,7 +4,6 @@ import { PlayerCompList } from '../lib';
 const basePlayer: PlayerCompList[] = [
   {
     playerName: 'twitch',
-    canCast: false,
     canPlay: ({ src }) => {
       if (typeof src !== 'string') return false;
       return /^(https?:\/\/)?(www\.)?twitch\.tv\//.test(src);
@@ -13,7 +12,6 @@ const basePlayer: PlayerCompList[] = [
   },
   {
     playerName: 'youtube',
-    canCast: false,
     canPlay: ({ src }) => {
       if (typeof src !== 'string') return false;
       return /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//.test(src);
@@ -22,13 +20,11 @@ const basePlayer: PlayerCompList[] = [
   },
   {
     playerName: 'video',
-    canCast: true,
     canPlay: () => true,
     component: lazy(() => import('./FilePlayer')),
   },
   {
     playerName: 'audio',
-    canCast: true,
     canPlay: () => true,
     component: lazy(() => import('./FileAudioPlayer')),
   },

@@ -95,14 +95,15 @@ const MediaPlayer = forwardRef<
     refX.current?.setVolume(volume ?? 1);
   }, [playing, volume]);
 
-  const SelectedPlayer = useMemo(() => {
+  const player = useMemo(() => {
     const all = [...(customPlayer ?? []), ...basePlayer];
     if (forcePlayer) {
-      return all.find((p) => p.playerName === forcePlayer && p.canPlay(props))
-        ?.component;
+      return all.find((p) => p.playerName === forcePlayer && p.canPlay(props));
     }
-    return all.find((p) => p.canPlay(props))?.component;
+    return all.find((p) => p.canPlay(props));
   }, [customPlayer, forcePlayer, props]);
+
+  const SelectedPlayer = player?.component;
 
   if (!SelectedPlayer) {
     return (

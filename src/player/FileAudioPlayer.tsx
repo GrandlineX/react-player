@@ -1,4 +1,9 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react';
+import React, {
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+} from 'react';
 import {
   FilePlayerProps,
   MediaPlayerFunction,
@@ -70,7 +75,11 @@ const FileAudiPlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
     const isSimpleSrc = typeof src === 'string';
 
     const getEvent = useEventHook('audio', refX.current);
-
+    const calcLoaded = useCallback((el: HTMLVideoElement) => {
+      const buffered =
+        el.buffered.length > 0 ? el.buffered.end(el.buffered.length - 1) : 0;
+      return buffered - el.currentTime;
+    }, []);
     return (
       <>
         <audio
@@ -87,6 +96,7 @@ const FileAudiPlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
             const ev = getEvent('onProgress', {
               currentTime: target.currentTime,
               duration: target.duration,
+              loaded: calcLoaded(target),
             });
             onEvent?.(ev);
           }}
@@ -95,6 +105,7 @@ const FileAudiPlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
             const ev = getEvent('onProgress', {
               currentTime: target.currentTime,
               duration: target.duration,
+              loaded: calcLoaded(target),
             });
             onEvent?.(ev);
           }}
@@ -103,6 +114,7 @@ const FileAudiPlayer = forwardRef<MediaPlayerFunction, FilePlayerProps>(
             const ev = getEvent('onDurationChange', {
               currentTime: target.currentTime,
               duration: target.duration,
+              loaded: calcLoaded(target),
             });
             onEvent?.(ev);
           }}
