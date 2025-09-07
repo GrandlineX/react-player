@@ -1,0 +1,34 @@
+html,body,#root,.root{
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: red;
+}
+.glx-media-player{
+  margin: 0 auto;
+  padding: 0;
+}
+.wrapper{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background-color: blue;
+  width: 100%;
+  height: 100%;
+
+}
+.info{
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background-color: rgba(0,0,0,0.8);
+  padding: 8px;
+  display: flex;
+  flex-Direction: column;
+  align-Items: center;
+  gap: 12px;
+  border-radius: 8px;
+}
