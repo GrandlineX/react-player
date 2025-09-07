@@ -13,7 +13,8 @@ const App = () => {
   const ref = useRef<MediaPlayerRefType>(null);
   const [progress, setProgress] = useState<MediaTimeUpdate>();
   const [started, setStarted] = useState<boolean>(false);
-  const [controls, controlls] = useState<boolean>(false);
+  const [controls, setControls] = useState<boolean>(false);
+  const [autoPlay, setAutoplay] = useState<boolean>(false);
   const [playing, setPlaying] = useState<boolean>(false);
   const [playerType, setPlayerType] = useState<string>('');
   const [volume, setVolume] = useState<number>(0.8);
@@ -39,7 +40,7 @@ const App = () => {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         controls={controls}
-        autoplay
+        autoplay={autoPlay}
       />
       <div className="info">
         <select value={pos}>
@@ -151,7 +152,15 @@ const App = () => {
             <input
               type="checkbox"
               checked={controls}
-              onClick={() => controlls(!controls)}
+              onClick={() => setControls(!controls)}
+            />
+          </div>
+          <div>
+            Autoplay
+            <input
+              type="checkbox"
+              checked={autoPlay}
+              onClick={() => setAutoplay(!autoPlay)}
             />
           </div>
         </div>
